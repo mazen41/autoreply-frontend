@@ -218,7 +218,8 @@ export default function Dashboard3DVisual({ isRTL = false, className = '' }: Das
 
     // 13. Animation Loop
     let animId: number
-    const clock = new THREE.Clock()
+    const timer = new THREE.Timer()
+    timer.connect(document)
 
     const animate = () => {
       animId = requestAnimationFrame(animate)
@@ -226,7 +227,8 @@ export default function Dashboard3DVisual({ isRTL = false, className = '' }: Das
       // Only calculate & render when visible in viewport and tab is active
       if (!isVisible || !isTabActive || !renderer) return
 
-      const elapsedTime = clock.getElapsedTime()
+      timer.update()
+      const elapsedTime = timer.getElapsed()
 
       // Smooth mouse follow
       targetX += (mouseX * 0.4 - targetX) * 0.05
@@ -267,6 +269,7 @@ export default function Dashboard3DVisual({ isRTL = false, className = '' }: Das
       container.removeEventListener('mousemove', handleMouseMove)
       document.removeEventListener('visibilitychange', handleVisibilityChange)
       observer.disconnect()
+      timer.dispose()
 
       coreGeo.dispose()
       coreMat.dispose()

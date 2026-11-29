@@ -52,6 +52,7 @@ const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 type GoLiveSettings = { consent_policy_acknowledged: boolean; handoff_notification_email: string | null }
 type ApiChannel = ChannelInstance & {
   type: string
+  connection_status?: string
   auto_order_confirmation_enabled?: boolean | null
   effective_auto_order_confirmation_enabled?: boolean
   metadata?: Record<string, unknown>
@@ -137,6 +138,7 @@ export default function ChannelsPage() {
   const L = (en: string, ar: string) => (isRTL ? ar : en)
 
   const [apiChannels, setApiChannels] = useState<ApiChannel[]>([])
+  const [overdueHandoffs, setOverdueHandoffs] = useState(0)
   const [selectedDrawerInstance, setSelectedDrawerInstance] = useState<ApiChannel | null>(null)
   const [aiSetup, setAiSetup] = useState<AiSetupChecklist | null>(null)
   const [testReplyLoading, setTestReplyLoading] = useState(false)
@@ -208,6 +210,17 @@ export default function ChannelsPage() {
       if (res.ok) {
         const data = await res.json()
         setApiChannels(Array.isArray(data) ? data : data.data || [])
+        try {
+          const handoffsResponse = await fetch(`${API}/api/handoff-tasks?status=open&overdue=true&per_page=1`, {
+            headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', ...getBusinessHeaders() },
+          })
+          if (handoffsResponse.ok) {
+            const handoffs = await handoffsResponse.json()
+            setOverdueHandoffs(Number(handoffs.meta?.total ?? handoffs.total ?? 0))
+          }
+        } catch {
+          // The channels page must remain usable if handoff health is unavailable.
+        }
       } else {
         throw new Error(`Failed to load channels: ${res.status}`)
       }
@@ -626,19 +639,20 @@ export default function ChannelsPage() {
   // Combined Catalog with live instances
   const channelCards = useMemo(() => {
     return CHANNELS_CATALOG.map((def) => {
-      const instances: ChannelInstance[] = apiChannels.filter((c) => c.type === def.id)
+      const instances: ApiChannel[] = apiChannels.filter((c) => c.type === def.id)
       return {
         ...def,
         instances,
-        connected: instances.length > 0,
+        connected: instances.some((instance) => (instance.connection_status ?? instance.status) === 'connected'),
       }
     })
   }, [apiChannels])
 
   // Overview Metrics
-  const totalConnected = useMemo(() => apiChannels.length, [apiChannels])
-  const totalActiveAI = useMemo(() => apiChannels.filter((c) => c.effective_ai_enabled ?? c.ai_enabled).length, [apiChannels])
-  const totalNeedsAttention = useMemo(() => apiChannels.filter(needsChannelAttention).length, [apiChannels])
+  const totalConnected = useMemo(() => apiChannels.filter((c) => (c.connection_status ?? c.status) === 'connected').length, [apiChannels])
+  const totalActiveAI = useMemo(() => apiChannels.filter((c) => (c.connection_status ?? c.status) === 'connected' && (c.effective_ai_enabled ?? c.ai_enabled)).length, [apiChannels])
+  const channelNeedsAttention = useMemo(() => apiChannels.filter(needsChannelAttention).length, [apiChannels])
+  const totalNeedsAttention = channelNeedsAttention
   const totalAvailable = CHANNELS_CATALOG.length
 
   // Filtered & Sorted Channels
@@ -796,7 +810,7 @@ export default function ChannelsPage() {
             <MetricCard
               label={isRTL ? 'الحسابات المتصلة' : 'Connected Accounts'}
               value={totalConnected}
-              subValue={isRTL ? 'حسابات ومتاجر نشطة' : 'Active across platforms'}
+              subValue={isRTL ? 'الحسابات المتصلة فقط' : 'Connected accounts only'}
               icon={<Radio size={18} className="text-emerald-400" />}
             />
             <MetricCard
@@ -807,12 +821,12 @@ export default function ChannelsPage() {
               variant="ai"
             />
             <MetricCard
-              label={isRTL ? 'تحتاج إلى متابعة' : 'Needs Attention'}
+              label={isRTL ? 'مشكلات القنوات' : 'Channel Issues'}
               value={totalNeedsAttention}
               subValue={
                 totalNeedsAttention > 0
-                  ? isRTL ? 'تتطلب إعادة توثيق' : 'Requires re-authorization'
-                  : isRTL ? 'جميع الحسابات مستقرة' : 'All accounts healthy'
+                  ? isRTL ? 'تتطلب إعادة توثيق' : 'Requires attention'
+                  : isRTL ? 'لا توجد مشكلات اتصال' : 'No connection issues'
               }
               icon={<AlertTriangle size={18} className={totalNeedsAttention > 0 ? 'text-amber-400' : 'text-emerald-400'} />}
               variant={totalNeedsAttention > 0 ? 'warning' : 'default'}
@@ -826,6 +840,13 @@ export default function ChannelsPage() {
           </>
         )}
       </div>
+
+      {overdueHandoffs > 0 && (
+        <Link href="/dashboard/handoffs" className="flex items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+          <span className="flex items-center gap-2"><AlertTriangle size={16} />{isRTL ? `هناك ${overdueHandoffs} مهام متابعة تجاوزت موعدها.` : `${overdueHandoffs} handoff tasks are overdue and need follow-up.`}</span>
+          <span className="shrink-0 font-bold">{isRTL ? 'عرض المهام' : 'Review tasks'} →</span>
+        </Link>
+      )}
 
       {/* ─── C. Setup Readiness Card (Collapsible by default) ──────────── */}
       <SetupReadinessCard

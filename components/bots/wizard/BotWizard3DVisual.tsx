@@ -199,14 +199,16 @@ export default function BotWizard3DVisual({
 
     // 8. Animation Loop with Pause Safeguards
     let animationFrameId: number
-    let clock = new THREE.Clock()
+    const timer = new THREE.Timer()
+    timer.connect(document)
     let isVisible = true
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate)
       if (!isVisible || !renderer) return
 
-      const elapsed = clock.getElapsedTime()
+      timer.update()
+      const elapsed = timer.getElapsed()
 
       // Smooth mouse follow
       targetX += (mouseX - targetX) * 0.05
@@ -279,6 +281,7 @@ export default function BotWizard3DVisual({
       document.removeEventListener('visibilitychange', handleVisibility)
       observer.disconnect()
       resizeObserver.disconnect()
+      timer.dispose()
 
       if (renderer) {
         if (container.contains(renderer.domElement)) {

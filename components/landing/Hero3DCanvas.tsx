@@ -241,7 +241,8 @@ export default function Hero3DCanvas({ isRTL = false, className = '' }: Hero3DCa
     window.addEventListener('resize', handleResize)
 
     // ── RENDER LOOP ──
-    let clock = new THREE.Clock()
+    const timer = new THREE.Timer()
+    timer.connect(document)
     setIsLoaded(true)
 
     const animate = () => {
@@ -252,8 +253,9 @@ export default function Hero3DCanvas({ isRTL = false, className = '' }: Hero3DCa
         return
       }
 
-      const delta = clock.getDelta()
-      const elapsed = clock.getElapsedTime()
+      timer.update()
+      const delta = timer.getDelta()
+      const elapsed = timer.getElapsed()
 
       // Central core breathing & rotations
       innerCore.rotation.y += delta * 0.4
@@ -299,6 +301,7 @@ export default function Hero3DCanvas({ isRTL = false, className = '' }: Hero3DCa
     return () => {
       cancelAnimationFrame(animationFrameId)
       observer.disconnect()
+      timer.dispose()
       document.removeEventListener('visibilitychange', handleVisibilityChange)
       window.removeEventListener('resize', handleResize)
 

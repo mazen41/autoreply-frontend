@@ -117,7 +117,7 @@ export default function HowItWorksSection() {
               >
                 {/* Step Number Backdrop */}
                 <div
-                  className="pointer-events-none absolute -bottom-6 -right-4 text-7xl font-black text-text-tertiary/10 select-none"
+                  className="pointer-events-none absolute bottom-2 right-3 text-6xl font-black text-text-tertiary/10 select-none"
                   aria-hidden="true"
                 >
                   {step.num}

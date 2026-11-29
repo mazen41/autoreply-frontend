@@ -13,6 +13,9 @@ export interface ParsedConversationInfo {
 export function stripHtml(raw: string): string {
   if (!raw) return ''
   let text = raw
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\((?:https?:\/\/)?[^)]*\)/g, '$1')
+    .replace(/<https?:\/\/[^>]+>/gi, ' ')
     .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
     .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/<head[^>]*>[\s\S]*?<\/head>/gi, '')
@@ -39,7 +42,12 @@ export function stripHtml(raw: string): string {
   }
 
   // Strip long dashes
-  text = text.replace(/^-{3,}\s*/, '').replace(/\s*-{3,}$/, '').trim()
+  text = text
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/!?\[[^\]]*\]/g, ' ')
+    .replace(/[`*_~>#]/g, '')
+    .replace(/^-{3,}\s*/, '').replace(/\s*-{3,}$/, '')
+    .replace(/\s+/g, ' ').trim()
   return text
 }
 
@@ -130,11 +138,13 @@ export function parseConversationMeta(
         : (isRTL ? 'استفسار عميل' : 'Customer Inquiry')
       avatarText = name.charAt(0).toUpperCase()
     } else {
-      name = isRTL ? 'لا توجد معاينة متاحة' : 'No preview available'
+      name = conv.channel?.type
+        ? `${conv.channel.type.charAt(0).toUpperCase()}${conv.channel.type.slice(1)} ${isRTL ? 'عميل' : 'customer'}`
+        : (isRTL ? 'عميل' : 'Customer')
       category = 'notification'
-      avatarText = '?'
-      isUnparseable = true
-      finalPreview = ''
+      avatarText = name.charAt(0).toUpperCase()
+      isUnparseable = false
+      finalPreview = isRTL ? 'مرفق أو رسالة بلا نص' : 'Attachment or message with no text'
     }
   } else {
     // Human name
@@ -148,6 +158,8 @@ export function parseConversationMeta(
       category = 'needs_agent'
     }
   }
+
+  if (finalPreview.length > 160) finalPreview = `${finalPreview.slice(0, 157).trimEnd()}…`
 
   return {
     cleanName: name,

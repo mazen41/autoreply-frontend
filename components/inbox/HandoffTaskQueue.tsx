@@ -18,7 +18,7 @@ type HandoffTask = {
   priority: string
   assignee?: Assignee | null
   due_at: string | null
-  conversation?: { id: number; sender_name?: string | null; channel?: { type?: string; page_name?: string } }
+  conversation?: { id: number; sender_name?: string | null; sender_id?: string | null; channel?: { type?: string; page_name?: string } }
 }
 
 function token(): string {
@@ -157,7 +157,9 @@ export default function HandoffTaskQueue({ onSelect, onResolved }: { onSelect?: 
             <li key={task.id} className="relative flex items-center gap-2 text-[11px] text-text-secondary">
               <Clock className={`h-3.5 w-3.5 shrink-0 ${overdue ? 'text-error' : 'text-text-tertiary'}`} />
               <button type="button" className="min-w-0 flex-1 truncate text-start hover:text-brand" onClick={() => conversationId && onSelect?.(conversationId)}>
-                {task.conversation?.sender_name || `${L('Conversation', 'محادثة')} #${conversationId}`} · {task.reason.replaceAll('_', ' ')}
+                {(task.conversation?.sender_name && !/^\d{8,}$/.test(task.conversation.sender_name.trim())
+                  ? task.conversation.sender_name
+                  : L('Unknown customer', 'عميل غير معروف'))} · {task.reason.replaceAll('_', ' ')}
               </button>
               {task.due_at && <time className={overdue ? 'text-error' : 'text-text-tertiary'}>{overdue ? L('Overdue', 'متأخرة') : new Date(task.due_at).toLocaleTimeString(isRTL ? 'ar' : 'en', { hour: '2-digit', minute: '2-digit' })}</time>}
               <button

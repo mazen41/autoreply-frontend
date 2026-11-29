@@ -70,7 +70,6 @@ export default function LoginForm() {
 
     const nextErrors = [validateField('email'), validateField('password')].filter(Boolean)
     if (nextErrors.length) {
-      setError(nextErrors[0])
       return
     }
 
@@ -91,7 +90,7 @@ export default function LoginForm() {
         return
       }
       if (!res.ok) {
-        throw new Error(data.message || t.auth?.loginError || 'Login failed')
+        throw new Error(t.auth?.loginError || (isRTL ? 'تعذر تسجيل الدخول. تحقق من بياناتك وحاول مرة أخرى.' : 'Unable to sign in. Check your details and try again.'))
       }
       if (!data.token) {
         throw new Error(t.auth?.loginError || 'Login failed')
@@ -113,7 +112,7 @@ export default function LoginForm() {
         window.location.href = '/dashboard'
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : (t.auth?.loginError || 'Login failed')
+      const msg = t.auth?.loginError || (isRTL ? 'تعذر تسجيل الدخول. تحقق من بياناتك وحاول مرة أخرى.' : 'Unable to sign in. Check your details and try again.')
       setError(msg)
       toast.error(msg)
     } finally {

@@ -385,7 +385,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const currentItem = ALL_ITEMS.find((n) => pathname === n.href || (n.href !== '/dashboard' && pathname.startsWith(n.href)))
   const pageTitle = currentItem ? (isRTL ? currentItem.labelAr : currentItem.labelEn) : isRTL ? 'الرئيسية' : 'Dashboard'
 
-  const isInboxPage = pathname === '/dashboard/inbox'
+  const isInboxPage = pathname === '/dashboard/inbox' || pathname === '/inbox'
 
   // Loading / auth redirect states
   if (authLoading || authIssue === 'unauthenticated' || authIssue === 'verification_required') {
@@ -447,7 +447,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         {isRTL ? 'انتقل إلى المحتوى' : 'Skip to content'}
       </a>
 
-      <div dir={isRTL ? 'rtl' : 'ltr'} className="min-h-screen bg-background text-text-primary flex">
+      <div dir={isRTL ? 'rtl' : 'ltr'} className="min-h-screen bg-background text-text-primary flex" style={{ '--dashboard-sidebar-width': `${sidebarW}px` } as React.CSSProperties}>
 
         {/* ── Mobile backdrop ─────────────────────────────────────────── */}
         <AnimatePresence>
@@ -734,9 +734,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     exit={{ opacity: 0, scale: 0.96, y: 4 }}
                     transition={{ duration: 0.14 }}
                     className={[
-                      'absolute bottom-full mb-2 bg-surface-overlay/95 backdrop-blur-xl border border-border/80 rounded-2xl shadow-2xl p-2 z-50',
+                      'absolute bottom-full mb-2 backdrop-blur-xl border border-border/80 rounded-2xl shadow-2xl p-2 z-50',
                       collapsed ? (isRTL ? 'right-1 w-56' : 'left-1 w-56') : 'inset-x-0',
                     ].join(' ')}
+                    style={{ background: 'var(--surface-elevated)' }}
                   >
                     <div className="px-3 py-2 border-b border-border/60 mb-1.5">
                       <div className="text-xs font-bold text-text-primary truncate">{user.name}</div>
@@ -779,8 +780,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         {/* ── Main content shell ───────────────────────────────────────── */}
         <div
-          className="flex-1 flex flex-col min-w-0 transition-[margin] duration-200"
-          style={{ [isRTL ? 'marginRight' : 'marginLeft']: `${sidebarW}px` }}
+          className="flex-1 flex flex-col min-w-0 transition-[margin] duration-200 lg:ms-[var(--dashboard-sidebar-width)]"
         >
           {/* ── Topbar (Navbar) ─────────────────────────────────────────── */}
           <header
@@ -822,7 +822,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
               {/* Breadcrumb */}
               <nav aria-label={isRTL ? 'مسار التنقل' : 'Breadcrumb'} className="flex items-center gap-2 text-xs">
-                <span className="hidden sm:inline font-bold text-text-tertiary">Naz AutoReply</span>
+                <span className="hidden sm:inline font-bold text-text-tertiary">Nazeer Business</span>
                 <span className="hidden sm:inline text-text-tertiary/70" aria-hidden="true">/</span>
                 <span className="font-extrabold text-sm text-text-primary tracking-tight" aria-current="page">
                   {pageTitle}
@@ -831,17 +831,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </div>
 
             {/* Center: global search (grows) */}
-            <div className="flex-1 flex justify-center px-2">
+            <div className="flex-1 min-w-0 flex justify-center px-1 sm:px-2">
               <button
                 type="button"
                 onClick={() => setCommandPaletteOpen(true)}
                 aria-label={isRTL ? 'البحث (Ctrl+K)' : 'Search (Ctrl+K)'}
                 aria-keyshortcuts="Control+k Meta+k"
-                className="hidden sm:flex items-center justify-between gap-3 px-3.5 py-2 w-full max-w-[380px] rounded-xl bg-surface-elevated/70 border border-border/80 hover:border-brand/40 text-text-tertiary hover:text-text-secondary text-xs transition-all shadow-xs group"
+                className="hidden sm:flex min-w-0 items-center justify-between gap-2 px-2 sm:px-3.5 py-2 w-full max-w-[380px] rounded-xl bg-surface-elevated/70 border border-border/80 hover:border-brand/40 text-text-tertiary hover:text-text-secondary text-xs transition-all shadow-xs group"
               >
                 <div className="flex items-center gap-2.5">
                   <Search size={14} className="text-text-tertiary group-hover:text-brand transition-colors" aria-hidden="true" />
-                  <span className="text-text-tertiary group-hover:text-text-secondary">
+                  <span className="hidden min-w-0 truncate whitespace-nowrap text-text-tertiary group-hover:text-text-secondary lg:inline">
                     {isRTL ? 'بحث سريع، قنوات، أوامر... (⌘K)' : 'Search actions, bots, channels... (⌘K)'}
                   </span>
                 </div>

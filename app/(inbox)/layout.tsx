@@ -1,11 +1,12 @@
 'use client'
 
 import React from 'react'
+import DashboardLayout from '../../components/dashboard/DashboardLayout'
 
 export default function InboxStandaloneLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ height: '100vh', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+    <DashboardLayout>
       {children}
-    </div>
+    </DashboardLayout>
   )
 }

@@ -196,7 +196,7 @@ export default function SequencesPage() {
         dir={isRTL ? 'rtl' : 'ltr'}
         searchValue={search}
         onSearchChange={setSearch}
-        searchPlaceholder={L('Search sequences by name or description…', 'ابحث باسم التسلسل أو وصفه…')}
+        searchPlaceholder={L('Search sequences…', 'ابحث عن تسلسل…')}
         tabs={[
           { id: 'all', label: L('All sequences', 'كل التسلسلات'), count: transformedSequences.length },
           { id: 'active', label: L('Active', 'نشط'), count: transformedSequences.filter(s => s.status === 'active').length },

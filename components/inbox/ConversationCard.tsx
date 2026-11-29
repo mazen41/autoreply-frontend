@@ -140,9 +140,7 @@ const ConversationCard = memo(function ConversationCard({
               {meta.cleanPreview ? (
                 meta.cleanPreview
               ) : meta.isUnparseable ? (
-                <span className="italic text-text-disabled">
-                  {isRTL ? 'تعذر تحويل الرسالة إلى معاينة' : 'Message could not be parsed into a preview'}
-                </span>
+                <span className="italic text-text-disabled">{isRTL ? 'مرفق أو رسالة بلا نص' : 'Attachment or message with no text'}</span>
               ) : (
                 <span className="italic text-text-disabled">
                   {isRTL ? 'لا توجد رسائل بعد' : 'No messages yet'}

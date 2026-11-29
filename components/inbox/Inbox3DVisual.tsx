@@ -150,11 +150,13 @@ export default function Inbox3DVisual({ isRTL = false, className = '' }: Inbox3D
 
     // 8. Animation Loop
     let animId: number
-    let clock = new THREE.Clock()
+    const timer = new THREE.Timer()
+    timer.connect(document)
 
     const animate = () => {
       animId = requestAnimationFrame(animate)
-      const elapsed = clock.getElapsedTime()
+      timer.update()
+      const elapsed = timer.getElapsed()
 
       // Rotate core
       coreMesh.rotation.x = elapsed * 0.25 + targetY * 0.3
@@ -198,6 +200,7 @@ export default function Inbox3DVisual({ isRTL = false, className = '' }: Inbox3D
       window.removeEventListener('mousemove', onMouseMove)
       ro.disconnect()
       cancelAnimationFrame(animId)
+      timer.dispose()
 
       // Geometries
       coreGeo.dispose()

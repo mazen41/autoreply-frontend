@@ -160,6 +160,7 @@ export function useInbox() {
   const [msgError, setMsgError]           = useState<string | null>(null)
   const gmailIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const selectedIdRef = useRef<number | null>(null)
+  const activeFiltersRef = useRef<Record<string, string | number | boolean | undefined>>({})
   useEffect(() => { selectedIdRef.current = selectedId }, [selectedId])
 
   const fetchConversations = useCallback(async (silent = false, filters?: {
@@ -175,21 +176,23 @@ export function useInbox() {
     requires_human?: boolean
     assigned_to_me?: boolean
   }) => {
+    if (filters !== undefined) activeFiltersRef.current = filters
+    const activeFilters = activeFiltersRef.current
     if (!silent) setLoadingConvs(true)
     setError(null)
     try {
       const params = new URLSearchParams()
-      if (filters?.search) params.append('search', filters.search)
-      if (filters?.channel_type) params.append('channel_type', filters.channel_type)
-      if (filters?.channel_id) params.append('channel_id', String(filters.channel_id))
-      if (filters?.bot_id) params.append('bot_id', String(filters.bot_id))
-      if (filters?.status) params.append('status', filters.status)
-      if (filters?.ai_enabled !== undefined) params.append('ai_enabled', String(filters.ai_enabled))
-      if (filters?.unread) params.append('unread', 'true')
-      if (filters?.date_from) params.append('date_from', filters.date_from)
-      if (filters?.date_to) params.append('date_to', filters.date_to)
-      if (filters?.requires_human) params.append('requires_human', 'true')
-      if (filters?.assigned_to_me) params.append('assigned_to_me', 'true')
+      if (activeFilters.search) params.append('search', String(activeFilters.search))
+      if (activeFilters.channel_type) params.append('channel_type', String(activeFilters.channel_type))
+      if (activeFilters.channel_id) params.append('channel_id', String(activeFilters.channel_id))
+      if (activeFilters.bot_id) params.append('bot_id', String(activeFilters.bot_id))
+      if (activeFilters.status) params.append('status', String(activeFilters.status))
+      if (activeFilters.ai_enabled !== undefined) params.append('ai_enabled', String(activeFilters.ai_enabled))
+      if (activeFilters.unread) params.append('unread', 'true')
+      if (activeFilters.date_from) params.append('date_from', String(activeFilters.date_from))
+      if (activeFilters.date_to) params.append('date_to', String(activeFilters.date_to))
+      if (activeFilters.requires_human) params.append('requires_human', 'true')
+      if (activeFilters.assigned_to_me) params.append('assigned_to_me', 'true')
       
       const url = params.toString() ? `${API}/inbox?${params.toString()}` : `${API}/inbox`
       const res = await fetch(url, { headers: authHeaders() })

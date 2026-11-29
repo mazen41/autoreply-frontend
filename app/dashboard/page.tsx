@@ -52,7 +52,7 @@ const SECTION_LABELS: Record<DashboardSection, string> = {
 type DashboardStats         = { total_messages?: number }
 type DashboardAiPerformance = { ai_share_of_replies?: number; auto_replies?: number; median_response_time_formatted?: string }
 type DashboardChannelType   = React.ComponentProps<typeof ChannelIcon>['type']
-type DashboardChannel       = { id: number; type: DashboardChannelType; page_name?: string | null; page_id?: string | null; status: string }
+type DashboardChannel       = { id: number; type: DashboardChannelType; page_name?: string | null; page_id?: string | null; status: string; connection_status?: string }
 type DashboardBot           = { id: number; name: string; status: string }
 type ApiConversation        = {
   id: number
@@ -599,7 +599,7 @@ export default function DashboardPage() {
       'channels', '/api/channels',
       d => {
         const list = Array.isArray(d) ? d : (d.data ?? [])
-        setChannels(list.filter(c => c.status === 'connected'))
+        setChannels(list.filter(c => (c.connection_status ?? c.status) === 'connected'))
       },
     ),
     [loadSection],
@@ -849,10 +849,10 @@ export default function DashboardPage() {
               <SectionError message={sectionErrors.ai} onRetry={() => void loadAi()} />
             ) : (
               <MetricCard
-                label={label('AI Reply Rate', 'معدل ردود الذكاء الاصطناعي')}
-                helpText={label('Share of eligible conversations that received an automated AI reply in this period.', 'نسبة المحادثات المؤهلة التي تلقت ردًا آليًا من الذكاء الاصطناعي خلال هذه الفترة.')}
+                label={label('AI share of replies', 'نسبة ردود الذكاء الاصطناعي')}
+                helpText={label('AI replies divided by all eligible customer replies in this period.', 'ردود الذكاء الاصطناعي مقسومة على جميع ردود العملاء المؤهلة خلال هذه الفترة.')}
                 value={`${aiShare}%`}
-                subValue={`${autoReplies.toLocaleString(isRTL ? 'ar-EG' : 'en-US')} ${label('auto-replies', 'رد تلقائي')}`}
+                subValue={`${autoReplies.toLocaleString(isRTL ? 'ar-EG' : 'en-US')} ${label('AI replies', 'ردود الذكاء الاصطناعي')} · ${periodLabel}`}
                 variant="ai"
                 icon={<Sparkles size={17} />}
               />
@@ -884,8 +884,8 @@ export default function DashboardPage() {
               <SectionError message={sectionErrors.channels} onRetry={() => void loadChannels()} />
             ) : (
               <MetricCard
-                label={label('Active Channels', 'القنوات النشطة')}
-                helpText={label('Connected channel accounts available to this workspace.', 'حسابات القنوات المتصلة والمتاحة لمساحة العمل هذه.')}
+                label={label('Connected Accounts', 'الحسابات المتصلة')}
+                helpText={label('Connected messaging, social, and store accounts, including stores currently syncing.', 'حسابات المراسلة والتواصل والمتاجر المتصلة، بما فيها المتاجر التي تجري مزامنتها.')}
                 value={channels.length}
                 subValue={label('Connected accounts', 'الحسابات المتصلة')}
                 icon={<Radio size={17} />}

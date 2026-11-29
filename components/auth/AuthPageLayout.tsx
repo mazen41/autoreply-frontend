@@ -30,7 +30,7 @@ export default function AuthPageLayout({ children, mode }: AuthPageLayoutProps) 
         {/* Top Header with Language and Theme Switchers */}
         <header className="flex w-full items-center justify-between pb-6">
           <div className="text-xs text-text-tertiary">
-            <span className="hidden sm:inline font-medium">Naz AutoReply Autonomous Cloud</span>
+            <span className="hidden sm:inline font-medium">Nazeer Business</span>
           </div>
           <div className="flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated/80 p-1 shadow-sm backdrop-blur-md">
             <LanguageToggle />
@@ -46,7 +46,9 @@ export default function AuthPageLayout({ children, mode }: AuthPageLayoutProps) 
 
         {/* Footer */}
         <footer className="pt-6 text-center text-xs text-text-tertiary">
-          © {new Date().getFullYear()} Naz AutoReply. All rights reserved.
+          {isRTL
+            ? `© ${new Date().getFullYear()} Nazeer Business (NazBiz). يُدار بواسطة مؤسسة نذير صالح خاشم لتقنية المعلومات، حي الشريبات، المدينة المنورة، المملكة العربية السعودية. السجل التجاري رقم 7055562016.`
+            : `© ${new Date().getFullYear()} Nazeer Business (NazBiz). Operated by Nazir Saleh Khashim Establishment for Information Technology, Al Shuraibat District, Madinah, Saudi Arabia. Commercial Registration No. 7055562016.`}
         </footer>
       </div>
     </div>

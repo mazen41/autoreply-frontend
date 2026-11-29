@@ -309,9 +309,9 @@ export default function TrainingDashboard() {
           {/* KPI Metrics */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <MetricCard
-              label={L('Auto-reply rate', 'معدل الرد التلقائي')}
+              label={L('Conversations with an AI reply', 'المحادثات التي تلقت ردًا من الذكاء الاصطناعي')}
               value={pctLabel(stats.auto_reply_rate)}
-              subValue={`${fmt(stats.total_conversations)} ${L('total conversations', 'محادثة إجمالًا')}`}
+              subValue={`${fmt(stats.conversations_with_ai_reply)} / ${fmt(stats.total_conversations)} ${L('conversations · selected period', 'محادثة · الفترة المحددة')}`}
               icon={<Bot size={18} />}
               variant="ai"
             />

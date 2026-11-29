@@ -222,7 +222,7 @@ export default function BillingPage() {
         <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-brand">{L('Limits & activity', 'الحدود والنشاط')}</p><h2 id="plan-usage-title" className="mt-1 text-xl font-bold">{L('How much of your plan is in use?', 'ما مقدار استخدامك من الباقة؟')}</h2><p className="mt-1 text-sm text-text-muted">{L('Counters cover the current billing period. AI credits are explained separately below because they use a different balance.', 'تغطي العدادات فترة الفوترة الحالية. يظهر رصيد الذكاء الاصطناعي منفصلًا أدناه لأنه يُحسب برصيد مختلف.')}</p></div>
         <div className="grid gap-4 lg:grid-cols-2">
           <ResourceMeter label={L('Outbound messages', 'الرسائل الصادرة')} icon={<MessageSquare size={18} />} metric={usage.usage.outbound_messages} explanation={L('Messages your connected channels send to customers.', 'الرسائل التي ترسلها قنواتك المتصلة إلى العملاء.')} />
-          <ResourceMeter label={L('Connected channel accounts', 'حسابات القنوات المتصلة')} icon={<Store size={18} />} metric={usage.usage.channels} explanation={L('Social, messaging, and email accounts connected to this workspace.', 'حسابات التواصل والمراسلة والبريد الإلكتروني المتصلة بمساحة العمل.')} />
+          <ResourceMeter label={L('Billable messaging accounts', 'حسابات المراسلة المحتسبة ضمن الباقة')} icon={<Store size={18} />} metric={usage.usage.channels} explanation={L('Connected social, messaging, and email accounts counted against your plan. Salla, Shopify, and WooCommerce stores are excluded.', 'حسابات التواصل والمراسلة والبريد الإلكتروني المتصلة والمحتسبة ضمن باقتك. متاجر سلة وشوبيفاي وWooCommerce غير مشمولة.')} />
         </div>
       </section>}
 

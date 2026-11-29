@@ -74,7 +74,7 @@ export default function ContactsPage() {
       const contactPayload = await contactsResponse.json()
       setContacts(Array.isArray(contactPayload.data) ? contactPayload.data : [])
       setPage(contactPayload.current_page || 1); setLastPage(contactPayload.last_page || 1)
-      setTotalContacts(Number(contactPayload.total ?? 0))
+      setTotalContacts(Number(contactPayload.workspace_total ?? contactPayload.total ?? 0))
       const channelPayload = await channelsResponse.json()
       setChannels(Array.isArray(channelPayload) ? channelPayload.filter((c:Channel)=>!['salla','shopify','woocommerce'].includes(c.type)) : (channelPayload.data || []))
       const assigneePayload = await assigneesResponse.json()
