@@ -151,7 +151,7 @@ function VerifyEmailContent() {
         className="relative z-10 w-full max-w-md rounded-3xl border border-border bg-surface-elevated/95 p-6 shadow-2xl backdrop-blur-xl sm:p-9"
       >
         <div className="mb-6 flex justify-center">
-          <Link href="/" aria-label="Naz AutoReply">
+          <Link href="/" aria-label="Nazeer Business">
             <BrandWordmark width="75px" priority />
           </Link>
         </div>

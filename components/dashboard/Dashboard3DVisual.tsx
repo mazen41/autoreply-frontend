@@ -8,7 +8,7 @@ interface Dashboard3DVisualProps {
   className?: string
 }
 
-// Actual Naz AutoReply channel brand colors
+// Nazeer Business channel brand colors
 const CHANNEL_PALETTE = [
   { color: 0x25d366, name: 'WhatsApp' },
   { color: 0xe4405f, name: 'Instagram' },
@@ -311,7 +311,7 @@ export default function Dashboard3DVisual({ isRTL = false, className = '' }: Das
       className={`relative w-full h-[220px] select-none pointer-events-auto overflow-hidden transition-opacity duration-500 ${
         isLoaded ? 'opacity-100' : 'opacity-0'
       } ${className}`}
-      aria-label="Naz AutoReply 3D Omnichannel Intelligence Telemetry"
+      aria-label="Nazeer Business 3D Omnichannel Intelligence Telemetry"
     />
   )
 }

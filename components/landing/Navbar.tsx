@@ -107,11 +107,11 @@ export default function Navbar() {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo & Brand Identity */}
-          <Link href="/" className="group flex items-center gap-3" aria-label="Naz AutoReply">
+          <Link href="/" className="group flex items-center gap-3" aria-label="Nazeer Business">
             <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-brand/30 bg-surface-elevated shadow-sm transition-transform group-hover:scale-105">
               <Image
                 src="/icons/logo_icon.png"
-                alt="Naz AutoReply"
+                alt="Nazeer Business"
                 width={28}
                 height={28}
                 className="object-contain"

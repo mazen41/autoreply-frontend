@@ -393,7 +393,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
           <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-brand/20 bg-surface-elevated shadow-lg shadow-brand/10">
-            <Image src="/icons/logo_icon.png" alt="Naz AutoReply" width={32} height={32} className="object-contain" priority />
+            <Image src="/icons/logo_icon.png" alt="Nazeer Business" width={32} height={32} className="object-contain" priority />
             <span className="absolute -inset-1 animate-ping rounded-[1.15rem] border border-brand/20" aria-hidden="true" />
           </div>
           <div className="flex items-center gap-2 text-[11px] font-semibold text-text-tertiary tracking-widest uppercase">
@@ -495,7 +495,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               >
                 {/* Brand mark */}
                 <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand/20 to-brand-violet/20 border border-brand/30 shadow-xs">
-                  <Image src="/icons/logo_icon.png" alt="Naz AutoReply" width={22} height={22} className="object-contain" priority />
+                  <Image src="/icons/logo_icon.png" alt="Nazeer Business" width={22} height={22} className="object-contain" priority />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
@@ -520,14 +520,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 />
               </button>
             ) : (
-              <Tooltip content={selectedBusiness?.name || 'Naz AutoReply'} position={isRTL ? 'left' : 'right'}>
+              <Tooltip content={selectedBusiness?.name || 'Nazeer Business'} position={isRTL ? 'left' : 'right'}>
                 <button
                   type="button"
                   onClick={() => setCollapsed(false)}
                   aria-label={isRTL ? 'توسيع القائمة الجانبية' : 'Expand sidebar'}
                   className="flex h-10 w-10 mx-auto items-center justify-center rounded-xl bg-gradient-to-br from-brand/20 to-brand-violet/20 border border-brand/30 shadow-xs hover:brightness-110 transition-all"
                 >
-                  <Image src="/icons/logo_icon.png" alt="Naz AutoReply" width={24} height={24} className="object-contain" priority />
+                  <Image src="/icons/logo_icon.png" alt="Nazeer Business" width={24} height={24} className="object-contain" priority />
                 </button>
               </Tooltip>
             )}

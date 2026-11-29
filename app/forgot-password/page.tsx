@@ -90,7 +90,7 @@ export default function ForgotPasswordPage() {
         <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand via-brand-cyan to-brand-violet" />
 
         <div className="mb-6 flex justify-center">
-          <Link href="/" aria-label="Naz AutoReply">
+          <Link href="/" aria-label="Nazeer Business">
             <BrandWordmark width="76px" priority />
           </Link>
         </div>

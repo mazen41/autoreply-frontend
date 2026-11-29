@@ -203,7 +203,7 @@ export default function AuthLeftPanel({ mode }: AuthLeftPanelProps) {
           <p className="italic">
             {isRTL
               ? '«نزار أوتوريبلاي رفع مبيعات متجرنا وأجاب على أكثر من 30,000 استفسار ليلي بدقة تامة وبدون أي تدخل بشري.»'
-              : '"Naz AutoReply transformed our store operations, handling 30,000+ monthly conversations and recovering abandoned carts effortlessly."'}
+              : '"Nazeer Business transformed our store operations, handling 30,000+ monthly conversations and recovering abandoned carts effortlessly."'}
           </p>
           <div className="mt-1 font-semibold text-text-primary text-[10px]">
             {isRTL ? '— متجر معتمد في سلة وشوبيفاي' : '— Verified Enterprise E-Commerce Merchant'}

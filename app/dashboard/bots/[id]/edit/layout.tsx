@@ -2,8 +2,8 @@ import React from 'react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Edit AI Bot | Naz AutoReply',
-  description: 'Customize and update your AI bot with Naz AutoReply.',
+  title: 'Edit AI Bot | Nazeer Business',
+  description: 'Customize and update your AI bot with Nazeer Business.',
 }
 
 export default function BotEditLayout({ children }: { children: React.ReactNode }) {

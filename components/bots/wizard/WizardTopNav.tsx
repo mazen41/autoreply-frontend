@@ -57,7 +57,7 @@ export default function WizardTopNav({
             <div className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-brand/25 bg-gradient-to-br from-brand/20 to-brand-violet/20 shadow-lg shadow-brand/10">
               <Image
                 src="/icons/logo_icon.png"
-                alt="Naz AutoReply"
+                alt="Nazeer Business"
                 width={22}
                 height={22}
                 className="object-contain"

@@ -133,7 +133,7 @@ export default function LoginForm() {
 
       {/* Mobile brand header */}
       <div className="mb-6 flex justify-center lg:hidden">
-        <Link href="/" aria-label="Naz AutoReply">
+        <Link href="/" aria-label="Nazeer Business">
           <BrandWordmark width="76px" priority />
         </Link>
       </div>
