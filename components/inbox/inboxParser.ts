@@ -45,8 +45,11 @@ export function stripHtml(raw: string): string {
   text = text
     .replace(/https?:\/\/\S+/gi, ' ')
     .replace(/!?\[[^\]]*\]/g, ' ')
+    // Upstream previews sometimes flatten image alt attributes into plain text.
+    .replace(/\b(?:alt|src|title)\s*=\s*["'][^"']*["']/gi, ' ')
     .replace(/[`*_~>#]/g, '')
-    .replace(/^-{3,}\s*/, '').replace(/\s*-{3,}$/, '')
+    // Strip separators even when the provider appends them after a sender name.
+    .replace(/(?:^|\s)-{3,}(?=\s|$)/g, ' ')
     .replace(/\s+/g, ' ').trim()
   return text
 }

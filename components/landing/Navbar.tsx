@@ -280,7 +280,7 @@ export default function Navbar() {
                     {lang === 'ar' ? 'EN' : 'عربي'}
                   </button>
                   <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-[10px] font-bold text-brand">
-                    Naz AutoReply
+                    Nazeer Business
                   </span>
                 </div>
               </div>

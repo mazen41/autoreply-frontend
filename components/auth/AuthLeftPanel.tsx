@@ -82,7 +82,7 @@ export default function AuthLeftPanel({ mode }: AuthLeftPanelProps) {
 
           <h2 className="text-2xl font-black tracking-tight text-text-primary sm:text-3xl xl:text-4xl">
             {isLogin
-              ? (isRTL ? 'أهلاً بك مجدداً في نزار أوتوريبلاي' : 'Welcome back to Naz AutoReply')
+              ? (isRTL ? 'أهلاً بك مجدداً في نذير بيزنس' : 'Welcome back to Nazeer Business')
               : (isRTL ? 'ندير مراسلاتك و مبيعاتك بذكاء' : 'Scale sales & 24/7 customer support with AI')}
           </h2>
 

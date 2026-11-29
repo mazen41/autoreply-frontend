@@ -398,7 +398,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
           <div className="flex items-center gap-2 text-[11px] font-semibold text-text-tertiary tracking-widest uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
-            {isRTL ? 'جارٍ تحميل لوحة التحكم…' : 'Loading Naz AutoReply…'}
+            {isRTL ? 'جارٍ تحميل لوحة التحكم…' : 'Loading Nazeer Business…'}
           </div>
         </div>
       </div>
@@ -961,7 +961,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                       </div>
                       <div>
                         <h3 id="help-modal-title" className="text-sm font-bold text-text-primary">
-                          {isRTL ? 'مساعدة نزار والتوثيق' : 'Naz AutoReply Help & Docs'}
+                          {isRTL ? 'مساعدة نذير والتوثيق' : 'Nazeer Business Help & Docs'}
                         </h3>
                         <p className="text-xs text-text-secondary mt-0.5">
                           {isRTL ? 'دليل إعداد القنوات وأدلة الذكاء الاصطناعي والدعم' : 'Channel setups, AI guides & merchant support'}

@@ -205,7 +205,7 @@ export default function IntegrationEcosystem() {
           <p className="mt-4 text-base leading-relaxed text-text-secondary sm:text-lg">
             {isRTL
               ? 'اربط قنوات المراسلة، منصات التواصل، ومتاجرك الإلكترونية بدون أي تعقيد تقني. يستقبل نذير الرسائل ويوحد العمليات فوراً.'
-              : 'Connect social messaging, e-commerce stores, and support channels with zero coding. Naz AutoReply unifies incoming customer conversations in real time.'}
+              : 'Connect social messaging, e-commerce stores, and support channels with zero coding. Nazeer Business unifies incoming customer conversations in real time.'}
           </p>
         </div>
 

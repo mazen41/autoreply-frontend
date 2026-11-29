@@ -103,6 +103,7 @@ export interface ChannelRecord {
   page_id?: string
   page_name?: string
   status?: string
+  connection_status?: string
   comment_webhook_status?: 'subscribed' | 'error' | 'unknown' | string
   comment_webhook_error_code?: string | null
   bots?: Array<{ id: number; name?: string; status?: string; pivot?: { is_primary?: boolean } }>

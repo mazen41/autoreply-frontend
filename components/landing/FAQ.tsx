@@ -14,9 +14,9 @@ interface FaqItem {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    qEn: 'What is Naz AutoReply?',
-    qAr: 'ما هي منصة نذير (Naz AutoReply)؟',
-    aEn: 'Naz AutoReply is an autonomous conversational AI platform for businesses and e-commerce stores. It connects WhatsApp, Instagram, Telegram, Messenger, TikTok, and online stores to automatically respond to customer inquiries, answer product questions, and look up orders 24/7.',
+    qEn: 'What is Nazeer Business?',
+    qAr: 'ما هي منصة نذير بيزنس؟',
+    aEn: 'Nazeer Business is an autonomous conversational AI platform for businesses and e-commerce stores. It connects WhatsApp, Instagram, Telegram, Messenger, TikTok, and online stores to automatically respond to customer inquiries, answer product questions, and look up orders 24/7.',
     aAr: 'نذير هي منصة ذكاء اصطناعي محادثية متقدمة للأعمال والمتاجر الإلكترونية. تربط قنوات المراسلة (واتساب، إنستغرام، تلغرام، ماسنجر، تيك توك) بمتاجرك للرد الآلي الفوري على استفسارات العملاء والبحث في الطلبات على مدار الساعة.',
   },
   {
@@ -161,7 +161,7 @@ export default function FAQ() {
               <span>{isRTL ? 'إجابات واضحة وشاملة' : 'Frequently Asked Questions'}</span>
             </div>
             <h2 className="text-balance text-3xl font-black tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
-              {isRTL ? 'كل ما تحتاج معرفته عن نذير' : 'Everything You Need to Know About Naz AutoReply'}
+              {isRTL ? 'كل ما تحتاج معرفته عن نذير بيزنس' : 'Everything You Need to Know About Nazeer Business'}
             </h2>
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-text-secondary">
               {isRTL

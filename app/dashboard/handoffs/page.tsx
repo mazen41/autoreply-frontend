@@ -152,7 +152,11 @@ export default function HandoffsPage() {
     {loading && tasks.length === 0 ? <Card><CardContent className="p-8 text-center text-sm text-text-tertiary">{L('Loading handoffs…', 'جارٍ تحميل المتابعات…')}</CardContent></Card> : tasks.length === 0 ? <Card><CardContent className="p-8 text-center text-sm text-text-tertiary">{L('No handoff tasks match these filters.', 'لا توجد مهام متابعة تطابق عوامل التصفية.')}</CardContent></Card> : <div className="grid gap-4 xl:grid-cols-2">{tasks.map((task) => {
       const isOverdue = task.status === 'open' && Boolean(task.due_at && new Date(task.due_at).getTime() < Date.now())
       const conversation = task.conversation
-      const name = conversation?.sender_name || conversation?.sender_id || `Conversation #${conversation?.id}`
+      const rawName = (conversation?.sender_name || '').trim()
+      const opaqueSenderId = !rawName || /^[0-9]{10,}$/.test(rawName) || /^[a-f0-9-]{20,}$/i.test(rawName)
+      const name = !opaqueSenderId
+        ? rawName
+        : L('Unknown customer', 'عميل غير معروف')
       return <Card key={task.id} className="transition-colors hover:border-border-hover"><CardContent className="space-y-4 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><h2 className="font-semibold text-text-primary">{name}</h2><span className={`rounded-full px-2.5 py-1 text-xs font-medium ${isOverdue ? 'bg-error/10 text-error' : task.status === 'resolved' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'}`}>{isOverdue ? L('Overdue', 'متأخرة') : L(task.status, task.status === 'open' ? 'مفتوحة' : 'تم الحل')}</span><span className="text-xs text-text-tertiary">{conversation?.channel?.type || L('Channel', 'القناة')} · #{task.id}</span></div><p className="mt-2 text-sm text-text-secondary">{task.reason.replaceAll('_', ' ')}</p><Link href={`/dashboard/inbox?conversation=${conversation?.id || ''}`} className="mt-2 inline-flex items-center rounded-md text-xs font-medium text-brand hover:underline">{L('Open conversation', 'فتح المحادثة')}</Link></div>

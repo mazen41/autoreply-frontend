@@ -41,7 +41,7 @@ export default function Step02Channels({
 
   const communicationChannels = useMemo(() => getCommunicationChannels(channels), [channels])
   const connectedCommerceStores = useMemo(
-    () => channels.filter((ch) => !isCommunicationChannel(ch) && ch.status === 'connected'),
+    () => channels.filter((ch) => !isCommunicationChannel(ch) && (ch.connection_status ?? ch.status) === 'connected'),
     [channels]
   )
 
@@ -287,7 +287,7 @@ export default function Step02Channels({
                         {store.type} — {store.page_name || store.page_id || `Store #${store.id}`}
                       </h4>
                       <p className="text-[11px] text-text-tertiary">
-                        {store.status === 'connected' ? (isRTL ? 'متصل وجاهز للاستعلام' : 'Connected & Active') : store.status}
+                        {(store.connection_status ?? store.status) === 'connected' ? (store.status === 'syncing' ? (isRTL ? 'متصل — جارٍ تحديث المنتجات' : 'Connected — syncing products') : (isRTL ? 'متصل وجاهز للاستعلام' : 'Connected & Active')) : (store.connection_status ?? store.status)}
                       </p>
                     </div>
                   </div>

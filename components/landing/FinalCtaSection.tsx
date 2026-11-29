@@ -26,7 +26,7 @@ export default function FinalCtaSection() {
         badge: 'Ready to Deploy in Under 3 Minutes',
         headline: 'Manage Conversations & Drive Sales Intelligently.',
         supporting:
-          'Bring your messaging channels, AI assistant, and store workflows together with Naz AutoReply.',
+          'Bring your messaging channels, AI assistant, and store workflows together with Nazeer Business.',
         cta: user ? 'Go to Dashboard' : 'Get Started Today',
         trust1: '14-Day Full Business Trial',
         trust2: 'No Credit Card Required',

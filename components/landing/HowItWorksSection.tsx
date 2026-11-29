@@ -90,7 +90,7 @@ export default function HowItWorksSection() {
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/10 px-3.5 py-1 text-xs font-bold text-brand">
             <Zap size={13} />
-            <span>{isRTL ? 'بساطة فائقة في البدء' : 'How Naz AutoReply Works'}</span>
+            <span>{isRTL ? 'بساطة فائقة في البدء' : 'How Nazeer Business Works'}</span>
           </div>
           <h2 className="text-balance text-3xl font-black tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
             {isRTL ? '4 خطوات بسيطة لتحويل خدمة عملائك ومبيعاتك' : 'From Connection to Full Automation in 4 Simple Steps'}

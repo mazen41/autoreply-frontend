@@ -64,22 +64,22 @@ export const metadata: Metadata = {
     locale: 'ar_SA',
     alternateLocale: 'en_US',
     url: '/',
-    title: 'Naz AutoReply — ندير مراسلاتك و مبيعاتك بذكاء',
+    title: 'Nazeer Business — ندير مراسلاتك ومبيعاتك بذكاء',
     description:
       'ندير مراسلاتك و مبيعاتك بذكاء. كل المحادثات والمبيعات من منصة ذكاء اصطناعي واحدة متكاملة مع واتساب، إنستغرام، والمتاجر الإلكترونية.',
-    siteName: 'Naz AutoReply',
+    siteName: 'Nazeer Business',
     images: [
       {
         url: '/icons/logo_icon.png',
         width: 512,
         height: 512,
-        alt: 'Naz AutoReply Platform',
+        alt: 'Nazeer Business Platform',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Naz AutoReply — ندير مراسلاتك و مبيعاتك بذكاء',
+    title: 'Nazeer Business — ندير مراسلاتك ومبيعاتك بذكاء',
     description:
       'ندير مراسلاتك و مبيعاتك بذكاء. كل المحادثات والمبيعات من منصة ذكاء اصطناعي واحدة متكاملة.',
     images: ['/icons/logo_icon.png'],

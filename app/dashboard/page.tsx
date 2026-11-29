@@ -210,6 +210,7 @@ function parseConversationData(
     .replace(/&gt;/gi, '>')
     .replace(/&quot;/gi, '"')
     .replace(/&#39;/gi, "'")
+    .replace(/\b(?:alt|src|title)\s*=\s*["'][^"']*["']/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 
@@ -225,7 +226,7 @@ function parseConversationData(
   }
 
   // Strip long dashes (e.g. Temu separator dashes)
-  cleanMsg = cleanMsg.replace(/^-{3,}\s*/, '').replace(/\s*-{3,}$/, '').trim()
+  cleanMsg = cleanMsg.replace(/(?:^|\s)-{3,}(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim()
 
   // Extract <title> if present in the raw payload
   const titleMatch = rawMsg.match(/<title[^>]*>([^<]+)<\/title>/i)

@@ -35,7 +35,7 @@ type BotRecord = {
   ai_instructions?: string
   reply_style?: string
   ai_confidence_threshold?: number
-  channels?: Array<{ id: number; type: string; page_name?: string; page_id?: string; pivot?: { is_primary?: boolean } }>
+  channels?: Array<{ id: number; type: string; page_name?: string; page_id?: string; agent_ai_enabled?: boolean; pivot?: { is_primary?: boolean } }>
   ecommerce_connections?: Array<{ id: number; type: string; page_name?: string; page_id?: string; status?: string; pivot?: { is_default?: boolean } }>
   ecommerce_channel_id?: number | null
   knowledge_assignments?: Array<{ id: number; business_knowledge_file_id?: number; knowledge_file?: { file_name?: string } }>
@@ -206,6 +206,8 @@ export default function BotsPage() {
               const commerce = bot.ecommerce_connections || []
               const active = bot.status === 'active'
               const ready = Boolean(bot.effective_ai_enabled)
+              const assignedChannelCount = bot.channels?.length || 0
+              const activeChannelCount = bot.channels?.filter((channel) => channel.agent_ai_enabled).length || 0
               const statusVariant = active ? 'success' : bot.status === 'draft' ? 'neutral' : 'warning'
               const pauseReason = bot.ai_pause_reason === 'agent_inactive'
                 ? (isRTL ? 'الوكيل متوقف' : 'Agent paused')
@@ -224,7 +226,7 @@ export default function BotsPage() {
                     </div>
                     <div className={`mt-3 flex items-start gap-2 rounded-lg border px-3 py-2 text-xs ${ready ? 'border-success/20 bg-success/5 text-success' : 'border-warning/20 bg-warning/5 text-warning'}`}>
                       {ready ? <CheckCircle2 size={14} className="mt-0.5 shrink-0" /> : <AlertCircle size={14} className="mt-0.5 shrink-0" />}
-                      <span>{ready ? (isRTL ? `الردود نشطة على ${bot.effective_ai_channels || 0} قناة` : `Replies active on ${bot.effective_ai_channels || 0} channel${bot.effective_ai_channels === 1 ? '' : 's'}`) : pauseReason}</span>
+                      <span>{ready ? (isRTL ? `الردود نشطة على ${activeChannelCount} من ${assignedChannelCount} قناة معيّنة` : `Replies active on ${activeChannelCount} of ${assignedChannelCount} assigned channels`) : pauseReason}</span>
                     </div>
                   </CardHeader>
 

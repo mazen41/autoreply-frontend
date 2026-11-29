@@ -707,7 +707,7 @@ export default function OnboardingWizard() {
                 <Sparkles size={32} />
               </div>
               <h1 className="text-3xl font-black tracking-tight text-text-primary sm:text-4xl">
-                {isRTL ? 'مرحباً بك في نذير أوتوريبلاي' : 'Welcome to Naz AutoReply'}
+                {isRTL ? 'مرحباً بك في نذير بيزنس' : 'Welcome to Nazeer Business'}
               </h1>
               <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-text-secondary sm:text-base">
                 {isRTL

@@ -304,7 +304,7 @@ export default function BotWizardStudio({ mode = 'create', botId }: BotWizardStu
                 setSelectedChannelIds(commChannels.map((c) => c.id))
                 setPrimaryChannelIds([commChannels[0].id])
               }
-              const stores = items.filter((c) => !isCommunicationChannel(c) && c.status === 'connected')
+              const stores = items.filter((c) => !isCommunicationChannel(c) && (c.connection_status ?? c.status) === 'connected')
               if (stores.length > 0 && ecommerceConnectionIds.length === 0) {
                 setEcommerceConnectionIds(stores.map((s) => s.id))
                 setDefaultEcommerceConnectionId(stores[0].id)
@@ -331,7 +331,7 @@ export default function BotWizardStudio({ mode = 'create', botId }: BotWizardStu
   useEffect(() => {
     if (autoEnabledStoresRef.current || loadingBot || loadingChannels) return
     const connectedIds = channels
-      .filter((c) => !isCommunicationChannel(c) && c.status === 'connected')
+      .filter((c) => !isCommunicationChannel(c) && (c.connection_status ?? c.status) === 'connected')
       .map((c) => c.id)
     if (connectedIds.length === 0) return
     autoEnabledStoresRef.current = true
@@ -454,7 +454,7 @@ export default function BotWizardStudio({ mode = 'create', botId }: BotWizardStu
       // Stale client state (deselected channels, disconnected stores) is dropped here
       // instead of making the whole save fail with a 422.
       const connectedStoreIds = new Set(
-        channels.filter((c) => !isCommunicationChannel(c) && c.status === 'connected').map((c) => c.id)
+        channels.filter((c) => !isCommunicationChannel(c) && (c.connection_status ?? c.status) === 'connected').map((c) => c.id)
       )
       const enabledStoreIds = ecommerceConnectionIds.filter((id) => connectedStoreIds.has(id))
       const defaultStoreId =
