@@ -69,6 +69,9 @@ export default function ChannelCardModern({
   const [expanded, setExpanded] = useState(false)
   const isConnected = instances.length > 0
   const isEcommerce = channel.category === 'ecommerce'
+  const hasSendFailures = instances.some((instance) =>
+    (instance.recent_outbound_failures ?? 0) > 0 || instance.status === 'warning' || instance.status === 'error'
+  )
 
   type ChannelMeta = {
     name: string
@@ -472,9 +475,15 @@ export default function ChannelCardModern({
               )}
             </button>
 
-            <span className="text-[11px] font-semibold text-emerald-400 flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>{isRTL ? 'متصل وجاهز' : 'Operational'}</span>
+            <span className={hasSendFailures
+              ? 'text-[11px] font-semibold text-amber-300 flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full'
+              : 'text-[11px] font-semibold text-emerald-400 flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full'}>
+              {hasSendFailures
+                ? <AlertTriangle size={12} />
+                : <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />}
+              <span>{hasSendFailures
+                ? (isRTL ? 'إرسال يحتاج متابعة' : 'Delivery needs attention')
+                : (isRTL ? 'متصل وجاهز' : 'Operational')}</span>
             </span>
           </>
         ) : (

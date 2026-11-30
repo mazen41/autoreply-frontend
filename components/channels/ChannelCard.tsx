@@ -24,6 +24,9 @@ export interface ChannelInstance {
   ai_pause_reason?: string | null
   status?: 'active' | 'connected' | 'warning' | 'error' | 'syncing'
   status_message?: string
+  recent_outbound_failures?: number
+  last_error_at?: string | null
+  last_error_code?: string | null
   comment_webhook_status?: string | null
   comment_webhook_error_code?: string | null
   last_activity?: string

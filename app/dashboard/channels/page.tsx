@@ -57,6 +57,9 @@ type ApiChannel = ChannelInstance & {
   effective_auto_order_confirmation_enabled?: boolean
   metadata?: Record<string, unknown>
   business_id?: number
+  recent_outbound_failures?: number
+  last_error_at?: string | null
+  last_error_code?: string | null
   integration?: ChannelInstance['integration'] & {
     sync_warnings?: string[]
     webhook_status?: string | null
@@ -68,6 +71,7 @@ function needsChannelAttention(channel: ApiChannel) {
   return (
     channel.status === 'warning' ||
     channel.status === 'error' ||
+    (channel.recent_outbound_failures ?? 0) > 0 ||
     channel.comment_webhook_status === 'error' ||
     Boolean(channel.integration?.sync_error) ||
     channel.integration?.sync_status === 'failed'
