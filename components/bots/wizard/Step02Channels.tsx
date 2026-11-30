@@ -245,7 +245,9 @@ export default function Step02Channels({
             </h2>
           </div>
           <span className="text-xs font-semibold text-text-tertiary">
-            {ecommerceConnectionIds.length} {isRTL ? 'مفعلة' : 'enabled'}
+            {isRTL
+              ? `${ecommerceConnectionIds.length} مفعلة من ${connectedCommerceStores.length} متصلة`
+              : `${ecommerceConnectionIds.length} enabled of ${connectedCommerceStores.length} connected`}
           </span>
         </div>
 
