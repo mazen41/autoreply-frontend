@@ -2,12 +2,12 @@
 
 import React, { useRef, useEffect } from 'react'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { useLang } from '../../lib/LangContext'
 import { useAuth } from '../../lib/AuthContext'
 import { useHydratedReducedMotion } from '../../lib/useHydratedReducedMotion'
+import RobotMascot from '../robot/RobotMascot'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,16 +20,6 @@ import {
   Clock,
   MessageCircle,
 } from 'lucide-react'
-
-// Dynamically lazy-load Three.js canvas to preserve initial bundle and avoid SSR issues
-const Hero3DCanvas = dynamic(() => import('./Hero3DCanvas'), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-[480px] w-full items-center justify-center">
-      <div className="h-28 w-28 animate-pulse rounded-full border border-brand/20 bg-brand/5" />
-    </div>
-  ),
-})
 
 export default function HeroSection() {
   const { isRTL } = useLang()
@@ -185,13 +175,12 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right Column: Three.js Interactive AI Node + Floating Live Badges */}
+          {/* Right Column: Naz robot mascot (chat + voice) + floating live badges */}
           <div className="relative flex items-center justify-center">
-            {/* The 3D Intelligence Engine Canvas */}
             <div className="relative w-full max-w-[560px]">
-              <Hero3DCanvas isRTL={isRTL} />
+              <RobotMascot />
 
-              {/* Floating Live Indicator Badges around 3D core */}
+              {/* Floating live indicator badges around the robot */}
               <motion.div
                 initial={reducedMotion ? false : { opacity: 0, x: -16, y: 10 }}
                 animate={{ opacity: 1, x: 0, y: 0 }}
